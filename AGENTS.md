@@ -2,11 +2,6 @@
 
 Package `lenientjson` rewrites the JSON that Json.NET reads into strict JSON for `encoding/json`. It exports `Clean`, `TryClean` and `ErrTruncated` and imports the standard library only; it never imports a consumer package.
 
-## Gate
-
-`gate` is the command. Each override in `.gate.toml` is there because a runner
-cannot resolve that check from PATH.
-
 ## Shape
 
 - Json.NET's reader is the behaviour target, not a spec. Where its result depends on the target type (hex, octal, a bare point under a string field) `Clean` does not guess: a rewrite is written back into config files by some callers and must keep the value exactly.
